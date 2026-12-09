@@ -18,6 +18,8 @@ interface AddressAutocompleteProps {
   /** Affiche une coche verte : l'adresse a été choisie dans la liste */
   verified?: boolean;
   onBlur?: () => void;
+  /** Message affiché quand la recherche ne trouve aucune adresse */
+  noResultsText?: string;
   placeholder?: string;
   hint?: string;
   error?: string;
@@ -33,6 +35,7 @@ export function AddressAutocomplete({
   onSelect,
   verified,
   onBlur,
+  noResultsText,
   placeholder,
   hint,
   error,
@@ -46,6 +49,7 @@ export function AddressAutocomplete({
   const [loading, setLoading] = useState(false);
   const [suggestions, setSuggestions] = useState<AddressSuggestion[]>([]);
   const [highlightIndex, setHighlightIndex] = useState(-1);
+  const [noResults, setNoResults] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>();
@@ -54,6 +58,7 @@ export function AddressAutocomplete({
     if (query.length < 3) {
       setSuggestions([]);
       setOpen(false);
+      setNoResults(false);
       return;
     }
 
@@ -63,10 +68,12 @@ export function AddressAutocomplete({
       const data = (await res.json()) as AddressSuggestion[];
       setSuggestions(data);
       setOpen(data.length > 0);
+      setNoResults(data.length === 0);
       setHighlightIndex(-1);
     } catch {
       setSuggestions([]);
       setOpen(false);
+      setNoResults(false);
     } finally {
       setLoading(false);
     }
@@ -88,8 +95,13 @@ export function AddressAutocomplete({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  // Pendant la recherche ou quand la liste est ouverte, on n'affiche pas l'erreur :
+  // l'utilisateur est justement en train de choisir son adresse
+  const showError = Boolean(error) && !open && !loading;
+
   function handleInputChange(text: string) {
     onChange(text);
+    if (text.length >= 3) setLoading(true);
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => searchAddresses(text), 350);
   }
@@ -99,6 +111,7 @@ export function AddressAutocomplete({
     else onChange(suggestion.label);
     setOpen(false);
     setSuggestions([]);
+    setNoResults(false);
     setHighlightIndex(-1);
   }
 
@@ -137,7 +150,7 @@ export function AddressAutocomplete({
           aria-autocomplete="list"
           value={value}
           placeholder={placeholder}
-          className={cn('pl-9 pr-9', error && 'border-destructive focus-visible:ring-destructive')}
+          className={cn('pl-9 pr-9', showError && 'border-destructive focus-visible:ring-destructive')}
           onChange={(e) => handleInputChange(e.target.value)}
           onFocus={() => {
             if (suggestions.length > 0) setOpen(true);
@@ -158,11 +171,15 @@ export function AddressAutocomplete({
         )}
       </div>
 
-      {hint && !error && (
+      {hint && !showError && (
         <p className="text-xs text-muted-foreground">{hint}</p>
       )}
 
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {noResults && noResultsText && !loading && (
+        <p className="text-sm text-muted-foreground">{noResultsText}</p>
+      )}
+
+      {showError && <p className="text-sm text-destructive">{error}</p>}
 
       <AnimatePresence>
         {open && suggestions.length > 0 && (

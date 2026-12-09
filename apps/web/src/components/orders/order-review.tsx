@@ -113,6 +113,7 @@ export function OrderReview({ locale, pickupLocations, showPricing }: ReviewDisp
             {t('order.sections.delivery')}
           </h3>
           <ReviewRow label={t('order.fields.clientName')} value={data.client_name} />
+          <ReviewRow label={t('order.fields.clientCompany')} value={data.client_company} />
           <ReviewRow label={t('order.fields.clientPhone')} value={data.client_phone} />
           <ReviewRow label={t('order.fields.deliveryAddress')} value={data.delivery_address} />
           <ReviewRow label={t('order.fields.isVillaOrArcade')} value={data.is_villa_or_arcade} />

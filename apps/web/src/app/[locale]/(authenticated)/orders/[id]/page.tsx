@@ -160,6 +160,7 @@ export default async function OrderDetailPage({
         </CardHeader>
         <CardContent className="space-y-0">
           <Row label={t('fields.clientName')} value={order.client_name} />
+          <Row label={t('fields.clientCompany')} value={order.client_company} />
           <Row label={t('fields.clientPhone')} value={order.client_phone} />
           <Row label={t('fields.deliveryAddress')} value={order.delivery_address} />
           <Row label={t('fields.isVillaOrArcade')} value={order.is_villa_or_arcade ? 'Oui' : null} />

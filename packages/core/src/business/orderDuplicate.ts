@@ -65,6 +65,7 @@ export function orderToFormDraft(order: Order, basePriceChf = 25): OrderFormData
     hotel_room_number: order.hotel_room_number ?? '',
     floor: order.floor ?? '',
     client_name: order.client_name ?? '',
+    client_company: order.client_company ?? '',
     client_phone: order.client_phone ?? '',
     requested_date: '',
     requested_time_slot: '',

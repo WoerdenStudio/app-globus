@@ -197,25 +197,6 @@ function buildOrderLevelNotes(order: Order): LogtechNote[] {
     });
   }
 
-  // Contenu et précautions de chaque colis (hors du champ « Description »,
-  // qui ne garde que le nom et le n° de sac)
-  for (const pkg of order.packages ?? []) {
-    const name = packageName(pkg);
-    const content = pkg.description?.trim();
-    const details = [
-      content && content !== name ? content : null,
-      pkg.fragile ? 'Très fragile' : null,
-      pkg.perishable ? 'Produits frais / périssables' : null,
-    ].filter(Boolean);
-    if (details.length > 0) {
-      const bag = pkg.bag_number ? ` n° ${pkg.bag_number}` : '';
-      notes.push({
-        note: `Colis${bag} : ${details.join(' — ')}`,
-        audience: ['courier', 'dispatcher'],
-      });
-    }
-  }
-
   // Liens vers les photos de marchandise. Seuls les liens complets (signés)
   // sont utiles : un simple chemin interne ne s'ouvre pas depuis Polypheme.
   for (const pkg of order.packages ?? []) {
@@ -347,9 +328,13 @@ export function mapOrderToLogtechPayload(order: Order, context: LogtechOrderCont
 
   const deliveryStop: LogtechStopPayload = {
     // Le nom du destinataire reste uniquement dans l'adresse (champ person).
+    // Champ « entreprise » : celle saisie par l'utilisateur, sinon le nom de l'hôtel
+    // (qui figure de toute façon aussi dans les notes de livraison).
     address: toLogtechAddress(deliveryParsed, {
       person: order.client_name ?? undefined,
-      company: order.is_hotel ? order.hotel_name ?? undefined : undefined,
+      company:
+        order.client_company?.trim() ||
+        (order.is_hotel ? order.hotel_name ?? undefined : undefined),
     }),
     // On garde le téléphone. Le champ « Description » de l'écran Logtech est
     // alimenté par contactPerson : on y met instructions + étage + infos créneau

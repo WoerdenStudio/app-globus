@@ -50,6 +50,8 @@ export interface Order {
   hotel_room_number: string | null;
   floor: string | null;
   client_name: string | null;
+  /** Entreprise du destinataire (facultatif, absent des anciennes commandes) */
+  client_company?: string | null;
   client_phone: string | null;
   requested_date: string | null;
   requested_time_slot: string | null;

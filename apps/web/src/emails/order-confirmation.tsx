@@ -94,6 +94,7 @@ export function OrderConfirmationEmail({
               Destination
             </Heading>
             <Row label="Destinataire" value={order.client_name} />
+            <Row label="Entreprise" value={order.client_company} />
             <Row label="Téléphone" value={order.client_phone} />
             <Row label="Adresse" value={order.delivery_address} />
             <Row label="Étage" value={order.floor} />

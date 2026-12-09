@@ -60,6 +60,13 @@ describe('orderToFormDraft', () => {
     expect(draft.packages[0].goods_photo_url).toBe('');
   });
 
+  it("recopie l'entreprise du destinataire (vide pour les anciennes commandes)", () => {
+    expect(orderToFormDraft(makeOrder({ client_company: 'Globus SA' })).client_company).toBe(
+      'Globus SA',
+    );
+    expect(orderToFormDraft(makeOrder()).client_company).toBe('');
+  });
+
   it('utilise le lieu « Autres » quand une adresse custom est enregistrée', () => {
     const draft = orderToFormDraft(
       makeOrder({

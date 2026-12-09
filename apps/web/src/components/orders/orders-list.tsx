@@ -54,11 +54,12 @@ export function OrdersList({ locale, orders, pickupLocations, showPricing }: Ord
     const query = normalizeSearch(searchQuery);
     if (query) {
       const inClientName = normalizeSearch(order.client_name).includes(query);
+      const inCompany = normalizeSearch(order.client_company).includes(query);
       const inAddress = normalizeSearch(order.delivery_address).includes(query);
       // On cherche aussi dans l'identifiant interne et la référence Vélopostale
       const inOrderId = normalizeSearch(order.id).includes(query);
       const inLogtechRef = normalizeSearch(order.logtech_ref).includes(query);
-      if (!inClientName && !inAddress && !inOrderId && !inLogtechRef) return false;
+      if (!inClientName && !inCompany && !inAddress && !inOrderId && !inLogtechRef) return false;
     }
 
     return true;
@@ -151,8 +152,10 @@ export function OrdersList({ locale, orders, pickupLocations, showPricing }: Ord
                       <span>·</span>
                       <span>{formatDateTime(order.created_at)}</span>
                     </div>
-                    {order.client_name && (
-                      <p className="text-sm font-medium">{order.client_name}</p>
+                    {(order.client_name || order.client_company) && (
+                      <p className="text-sm font-medium">
+                        {[order.client_name, order.client_company].filter(Boolean).join(' — ')}
+                      </p>
                     )}
                     <p className="font-medium">{order.delivery_address}</p>
                     <p className="text-sm text-muted-foreground">

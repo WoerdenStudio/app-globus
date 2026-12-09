@@ -189,6 +189,8 @@ export async function POST(request: Request) {
       hotel_room_number: data.is_hotel ? data.hotel_room_number ?? null : null,
       floor: data.floor ?? null,
       client_name: data.client_name ?? null,
+      // Seulement si renseignée : la commande passe même si la colonne n'existe pas encore en base
+      ...(data.client_company?.trim() ? { client_company: data.client_company.trim() } : {}),
       client_phone: data.client_phone ?? null,
       requested_date: data.requested_date || null,
       requested_time_slot: data.requested_time_slot || null,

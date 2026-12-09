@@ -169,6 +169,7 @@ export function OrderForm({
     hotel_room_number: '',
     floor: '',
     client_name: '',
+    client_company: '',
     client_phone: '',
     requested_date: '',
     requested_time_slot: '',
@@ -252,7 +253,8 @@ export function OrderForm({
         pickup_location_id: parsed.pickup_location_id ?? '',
         pickup_address_custom: parsed.pickup_address_custom ?? '',
         delivery_address: parsed.delivery_address ?? '',
-        delivery_address_verified: !!parsed.delivery_address_verified,
+        // Les anciens brouillons contiennent des adresses OpenStreetMap : on les fait rechoisir
+        delivery_address_verified: false,
         access_type: parsed.access_type ?? '',
         access_detail: parsed.access_detail ?? '',
         is_hotel: !!parsed.is_hotel,
@@ -261,6 +263,7 @@ export function OrderForm({
         hotel_room_number: parsed.hotel_room_number ?? '',
         floor: parsed.floor ?? '',
         client_name: parsed.client_name ?? '',
+        client_company: parsed.client_company ?? '',
         client_phone: parsed.client_phone ?? '',
         requested_date: parsed.requested_date ?? '',
         requested_time_slot,
@@ -510,6 +513,11 @@ export function OrderForm({
             </div>
           </div>
 
+          <div className="space-y-2" data-form-field="client_company">
+            <Label>{t('order.fields.clientCompanyOptional')}</Label>
+            <Input {...form.register('client_company')} autoComplete="organization" />
+          </div>
+
           <div data-form-field="delivery_address">
           <Controller
             name="delivery_address"
@@ -532,6 +540,7 @@ export function OrderForm({
                 onBlur={field.onBlur}
                 placeholder="Rue, numéro, NPA, ville..."
                 hint={t('order.address.hint')}
+                noResultsText={t('order.address.noResults')}
                 error={getError('delivery_address')}
                 required
               />

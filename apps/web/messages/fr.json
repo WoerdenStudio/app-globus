@@ -63,6 +63,8 @@
       "hotelRoom": "Numéro de chambre",
       "floor": "Étage",
       "clientName": "Nom du destinataire",
+      "clientCompany": "Entreprise",
+      "clientCompanyOptional": "Entreprise (facultatif)",
       "clientPhone": "Téléphone du destinataire",
       "requestedDate": "Date souhaitée",
       "requestedTimeSlot": "Créneau horaire de livraison",
@@ -127,7 +129,7 @@
     },
     "address": {
       "hint": "Commencez à taper, puis choisissez l'adresse dans la liste de suggestions. Le numéro de rue est obligatoire.",
-      "noResults": "Aucune adresse trouvée — vérifiez l'orthographe de la rue et le numéro"
+      "noResults": "Aucune adresse trouvée. Vérifiez l'orthographe de la rue et le numéro (ex. Rue du Rhône 48)."
     },
     "phone": {
       "countryCode": "Indicatif pays",
@@ -143,7 +145,7 @@
       "customPickupRequired": "Veuillez préciser le lieu",
       "deliveryRequired": "Veuillez saisir l'adresse de livraison",
       "streetNumberRequired": "Veuillez inclure un numéro de rue dans l'adresse (ex. Rue Example 12, 1200 Genève)",
-      "addressNotVerified": "Adresse introuvable : choisissez l'adresse dans la liste de suggestions qui apparaît sous le champ.",
+      "addressNotVerified": "Cliquez sur votre adresse dans la liste de suggestions qui apparaît sous le champ pour la confirmer.",
       "accessDetailRequired": "Veuillez préciser les détails d'accès",
       "hotelNameRequired": "Veuillez saisir le nom de l'hôtel",
       "hotelRoomRequired": "Veuillez saisir le numéro de chambre",

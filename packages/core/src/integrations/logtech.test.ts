@@ -59,6 +59,25 @@ function makeOrder(overrides: Partial<Order> = {}): Order {
 }
 
 describe('envoi vers Polypheme', () => {
+  it("met l'entreprise du destinataire dans le champ entreprise de l'adresse de livraison", () => {
+    const context = { pickupAddress: 'Quai de chargement, 1201 Genève' };
+
+    const withCompany = mapOrderToLogtechPayload(makeOrder({ client_company: 'Globus SA' }), context);
+    const address = withCompany.order.stops[1]!.address;
+    expect(address.company).toBe('Globus SA');
+    expect(address.person).toBe('Tim');
+
+    const withoutCompany = mapOrderToLogtechPayload(makeOrder(), context);
+    expect(withoutCompany.order.stops[1]!.address.company).toBeUndefined();
+
+    // En hôtel sans entreprise saisie, on garde le nom de l'hôtel
+    const hotel = mapOrderToLogtechPayload(
+      makeOrder({ is_hotel: true, hotel_name: 'Hôtel des Alpes' }),
+      context,
+    );
+    expect(hotel.order.stops[1]!.address.company).toBe('Hôtel des Alpes');
+  });
+
   it('envoie le poids retenu, la taille, le format et le tarif calculé', () => {
     const payload = mapOrderToLogtechPayload(makeOrder(), {
       pickupAddress: 'Quai de chargement, 1201 Genève',
@@ -98,7 +117,7 @@ describe('envoi vers Polypheme', () => {
     );
   });
 
-  it('met le contenu, fragile et périssable dans les notes, pas dans la description', () => {
+  it("n'ajoute aucune info de colis (n° de sac, contenu, fragile, frais) dans les notes", () => {
     const payload = mapOrderToLogtechPayload(
       makeOrder({
         packages: [
@@ -119,12 +138,11 @@ describe('envoi vers Polypheme', () => {
 
     expect(payload.order.shipments[0]!.description).toBe('Sac isotherme S — n° 1111');
 
-    const packageNotes =
-      payload.order.notes?.filter((note) => note.note.startsWith('Colis n° 1111')) ?? [];
-    expect(packageNotes).toHaveLength(1);
-    expect(packageNotes[0]!.note).toBe(
-      'Colis n° 1111 : Chocolats — Très fragile — Produits frais / périssables',
-    );
+    const notesText = (payload.order.notes ?? []).map((note) => note.note).join('\n');
+    expect(notesText).not.toContain('Colis n°');
+    expect(notesText).not.toContain('Chocolats');
+    expect(notesText).not.toContain('Très fragile');
+    expect(notesText).not.toContain('Produits frais');
   });
 
   it("envoie l'assurance une seule fois, pour la commande complète", () => {

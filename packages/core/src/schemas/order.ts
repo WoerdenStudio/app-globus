@@ -66,6 +66,8 @@ export const orderFormSchema = z
     // Étage obligatoire sauf livraison en hôtel
     floor: z.string().optional(),
     client_name: z.string().min(1, 'order.validation.clientNameRequired'),
+    // Facultatif — entreprise du destinataire
+    client_company: z.string().optional(),
     client_phone: z.string().min(1, 'order.validation.clientPhoneRequired'),
     // Obligatoire — date & créneau
     requested_date: z.string().min(1, 'order.validation.dateRequired'),
@@ -253,6 +255,7 @@ export const orderInsertSchema = z.object({
   hotel_room_number: z.string().nullable(),
   floor: z.string().nullable(),
   client_name: z.string().nullable(),
+  client_company: z.string().nullable().optional(),
   client_phone: z.string().nullable(),
   requested_date: z.string().nullable(),
   requested_time_slot: z.string().nullable(),
