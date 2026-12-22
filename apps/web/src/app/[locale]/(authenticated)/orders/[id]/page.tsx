@@ -245,6 +245,7 @@ export default async function OrderDetailPage({
         <Card>
           <CardContent className="pt-6">
             <Separator className="mb-4" />
+            <Row label={t('fields.orderedByShort')} value={order.ordered_by_name} />
             {showPricing &&
               (order.price_chf == null || isOutOfTariffZone(order.delivery_address) ? (
                 <div className="space-y-1 py-2">

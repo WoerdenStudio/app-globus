@@ -55,11 +55,21 @@ export function OrdersList({ locale, orders, pickupLocations, showPricing }: Ord
     if (query) {
       const inClientName = normalizeSearch(order.client_name).includes(query);
       const inCompany = normalizeSearch(order.client_company).includes(query);
+      const inOrderedBy = normalizeSearch(order.ordered_by_name).includes(query);
       const inAddress = normalizeSearch(order.delivery_address).includes(query);
       // On cherche aussi dans l'identifiant interne et la référence Vélopostale
       const inOrderId = normalizeSearch(order.id).includes(query);
       const inLogtechRef = normalizeSearch(order.logtech_ref).includes(query);
-      if (!inClientName && !inCompany && !inAddress && !inOrderId && !inLogtechRef) return false;
+      if (
+        !inClientName &&
+        !inCompany &&
+        !inOrderedBy &&
+        !inAddress &&
+        !inOrderId &&
+        !inLogtechRef
+      ) {
+        return false;
+      }
     }
 
     return true;

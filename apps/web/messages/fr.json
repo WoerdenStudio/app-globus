@@ -47,6 +47,7 @@
       "recipient": "Destinataire & logistique",
       "characteristics": "Caractéristiques du colis",
       "scheduling": "Date & créneau",
+      "orderedBy": "Collaborateur Globus",
       "pricing": "Tarif"
     },
     "fields": {
@@ -89,6 +90,10 @@
       "declaredValue": "Valeur déclarée de la commande (CHF)",
       "extraInsurance": "Assurance complémentaire",
       "specialInstructions": "Instructions spéciales",
+      "orderedByName": "Nom et prénom du collaborateur Globus ayant programmé la livraison",
+      "orderedByNamePlaceholder": "Ex : Marie Dupont",
+      "orderedByNameHint": "Permet à La Vélopostale de savoir qui contacter pour toute précision sur cette livraison.",
+      "orderedByShort": "Programmée par",
       "price": "Montant facturé (CHF)",
       "status": "Statut",
       "createdAt": "Créée le",
@@ -155,6 +160,8 @@
       "clientNameRequired": "Veuillez saisir le nom du destinataire",
       "clientPhoneRequired": "Veuillez saisir le téléphone du destinataire",
       "floorRequired": "Veuillez indiquer l'étage",
+      "orderedByRequired": "Veuillez indiquer votre nom et prénom",
+      "orderedByFullName": "Veuillez indiquer le prénom et le nom (ex. Marie Dupont)",
       "extraInsuranceRecommended": "Une assurance complémentaire est recommandée pour une valeur supérieure à 5'000 CHF",
       "packagesRequired": "Veuillez ajouter au moins un colis",
       "packageDescriptionRequired": "Veuillez décrire le contenu du colis",

@@ -187,6 +187,11 @@ export function OrderReview({ locale, pickupLocations, showPricing }: ReviewDisp
             label={t('order.fields.extraInsurance')}
             value={!!data.value_over_1000 && data.extra_insurance}
           />
+          <Separator />
+          <h3 className="font-semibold text-sm uppercase text-muted-foreground">
+            {t('order.sections.orderedBy')}
+          </h3>
+          <ReviewRow label={t('order.fields.orderedByShort')} value={data.ordered_by_name} />
           {showPricing && (
             <>
               <Separator />

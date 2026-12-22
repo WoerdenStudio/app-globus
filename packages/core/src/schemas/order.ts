@@ -86,6 +86,13 @@ export const orderFormSchema = z
     declared_value_chf: z.coerce.number().nonnegative().optional().or(z.literal('')),
     extra_insurance: z.boolean().default(false),
 
+    // Obligatoire — nom et prénom du collaborateur Globus qui programme la livraison
+    ordered_by_name: z
+      .string()
+      .trim()
+      .min(1, 'order.validation.orderedByRequired')
+      .regex(/\S+\s+\S+/, 'order.validation.orderedByFullName'),
+
     // Tarif (peut être ajusté manuellement)
     price_chf: z.coerce.number().nonnegative().optional(),
   })
@@ -257,6 +264,7 @@ export const orderInsertSchema = z.object({
   client_name: z.string().nullable(),
   client_company: z.string().nullable().optional(),
   client_phone: z.string().nullable(),
+  ordered_by_name: z.string().nullable().optional(),
   requested_date: z.string().nullable(),
   requested_time_slot: z.string().nullable(),
   time_slot_notes: z.string().nullable(),

@@ -76,6 +76,8 @@ export function orderToFormDraft(order: Order, basePriceChf = 25): OrderFormData
     value_over_1000,
     declared_value_chf: value_over_1000 ? insurance.declaredValueChf! : undefined,
     extra_insurance: value_over_1000 && insurance.extraInsurance,
+    // Laissé vide : c'est la personne qui duplique qui programme la nouvelle livraison
+    ordered_by_name: '',
     price_chf:
       quoteDeliveryPrice(
         order.delivery_address,

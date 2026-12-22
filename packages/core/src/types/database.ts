@@ -53,6 +53,8 @@ export interface Order {
   /** Entreprise du destinataire (facultatif, absent des anciennes commandes) */
   client_company?: string | null;
   client_phone: string | null;
+  /** Collaborateur Globus ayant programmé la livraison (absent des anciennes commandes) */
+  ordered_by_name?: string | null;
   requested_date: string | null;
   requested_time_slot: string | null;
   time_slot_notes: string | null;

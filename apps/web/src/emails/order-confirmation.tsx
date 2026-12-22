@@ -177,9 +177,13 @@ export function OrderConfirmationEmail({
               value={insurance.extraInsurance ? 'Oui' : null}
             />
           </Section>
-          {creator && (
+          {(order.ordered_by_name || creator) && (
             <Section>
-              <Row label="Commandé par" value={creator.full_name} />
+              <Row
+                label="Programmée par (collaborateur Globus)"
+                value={order.ordered_by_name}
+              />
+              <Row label="Compte utilisé" value={creator?.full_name} />
             </Section>
           )}
           <Hr />

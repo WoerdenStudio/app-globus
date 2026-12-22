@@ -180,6 +180,7 @@ export function OrderForm({
     value_over_1000: false,
     declared_value_chf: undefined,
     extra_insurance: false,
+    ordered_by_name: '',
     price_chf: undefined,
   };
 
@@ -274,6 +275,7 @@ export function OrderForm({
         value_over_1000,
         declared_value_chf: value_over_1000 ? parsed.declared_value_chf : undefined,
         extra_insurance: value_over_1000 && !!parsed.extra_insurance,
+        ordered_by_name: parsed.ordered_by_name ?? '',
         price_chf: parsed.price_chf,
       });
       setSelectKey((k) => k + 1);
@@ -815,9 +817,33 @@ export function OrderForm({
       </Card>
       </motion.div>
 
+      {/* Section obligatoire — Collaborateur Globus ayant programmé la livraison */}
+      <motion.div custom={4} initial="hidden" animate="visible" variants={formSectionVariants}>
+      <Card className="transition-shadow hover:shadow-md">
+        <CardHeader>
+          <CardTitle className="text-lg">{t('order.sections.orderedBy')} *</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-2 max-w-md" data-form-field="ordered_by_name">
+            <Label htmlFor="ordered_by_name">{t('order.fields.orderedByName')} *</Label>
+            <Input
+              id="ordered_by_name"
+              {...form.register('ordered_by_name')}
+              autoComplete="name"
+              placeholder={t('order.fields.orderedByNamePlaceholder')}
+            />
+            <p className="text-xs text-muted-foreground">{t('order.fields.orderedByNameHint')}</p>
+            {getError('ordered_by_name') && (
+              <p className="text-sm text-destructive">{getError('ordered_by_name')}</p>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+      </motion.div>
+
       {/* Tarif (visible uniquement si activé dans l'administration) */}
       {showPricing && (
-      <motion.div custom={4} initial="hidden" animate="visible" variants={formSectionVariants}>
+      <motion.div custom={5} initial="hidden" animate="visible" variants={formSectionVariants}>
       <Card className="transition-shadow hover:shadow-md">
         <CardHeader>
           <CardTitle className="text-lg">{t('order.sections.pricing')}</CardTitle>
@@ -851,7 +877,7 @@ export function OrderForm({
       </motion.div>
       )}
 
-      <motion.div custom={showPricing ? 5 : 4} initial="hidden" animate="visible" variants={formSectionVariants}>
+      <motion.div custom={showPricing ? 6 : 5} initial="hidden" animate="visible" variants={formSectionVariants}>
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center">
         <Button type="submit" size="lg" className="w-full sm:w-auto transition-transform active:scale-[0.98]">
           {t('order.actions.continue')}
