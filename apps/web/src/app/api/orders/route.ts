@@ -233,7 +233,7 @@ export async function POST(request: Request) {
     // La commande reste enregistrée dans Supabase même si Logtech échoue
     const logtechResult = await sendOrderToLogtech(await withLogtechPhotoUrls(order), {
       pickupAddress,
-      orderedBy: data.ordered_by_name || creator?.full_name || user.email || null,
+      orderedBy: creator?.full_name ?? user.email ?? null,
     });
     if (logtechResult.ok) {
       await db
